@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NASA</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nasa-blue:#0b3d91;
+  --nasa-red:#fc3d21;
+  --dark:#1b1b1b;
+  --mid:#565c65;
+  --light-gray:#f0f0f0;
+  --border:#dfe1e2;
+  --white:#ffffff;
+  --ink:#1b1b1b;
+  --base-font:'Public Sans',sans-serif;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--base-font);color:var(--ink);background:#fff;line-height:1.5;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ── UTILITY ── */
+.usa-sr-only{position:absolute;left:-999em}
+.red{color:var(--nasa-red)}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-1{gap:0.5rem}
+.gap-2{gap:1rem}
+.gap-3{gap:1.5rem}
+.container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+
+/* ─── TOP UTILITY BAR ─── */
+.utility-bar{
+  background:var(--dark);
+  color:#fff;
+  font-size:0.75rem;
+  padding:0.35rem 1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.utility-bar .left{display:flex;align-items:center;gap:1rem}
+.utility-bar .left a{color:#adadad;font-size:0.73rem;letter-spacing:0.02em}
+.utility-bar .left a:hover{color:#fff}
+.nasa-logo-tiny{
+  background:var(--nasa-blue);
+  color:#fff;
+  font-weight:900;
+  font-size:0.72rem;
+  padding:2px 6px;
+  letter-spacing:0.08em;
+  border-radius:50%;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ─── MAIN NAV ─── */
+.main-nav{
+  background:rgba(0,0,0,0.85);
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;
+  height:56px;padding:0 1.5rem;
+  gap:1.5rem;
+}
+.nasa-logo{
+  display:flex;align-items:center;
+  flex-shrink:0;
+}
+.nasa-logo svg{width:52px;height:40px}
+.nav-links{
+  display:flex;align-items:center;gap:0.25rem;flex:1;
+}
+.nav-links > li > a{
+  color:#fff;font-size:0.85rem;font-weight:500;
+  padding:0 0.85rem;height:56px;
+  display:flex;align-items:center;gap:0.3rem;
+  letter-spacing:0.01em;
+  border-bottom:3px solid transparent;
+  transition:border-color 0.2s;
+}
+.nav-links > li > a:hover{border-bottom-color:var(--nasa-red)}
+.nav-links > li > a svg{width:10px;height:10px;opacity:0.7}
+.nav-right{display:flex;align-items:center;gap:1rem;margin-left:auto}
+.nav-search{
+  color:#fff;font-size:0.85rem;
+  display:flex;align-items:center;gap:0.4rem;padding:0 0.5rem;
+}
+.nav-plus{
+  background:var(--nasa-blue);color:#fff;
+  font-size:0.8rem;font-weight:700;
+  padding:0.4rem 1rem;
+  letter-spacing:0.05em;
+  white-space:nowrap;
+}
+.hamburger{display:none;color:#fff;flex-direction:column;gap:4px;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  height:580px;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+  background:#000;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.75) 40%, rgba(0,0,0,0.1) 100%),
+    linear-gradient(180deg,#0a0e1a 0%,#141c2e 30%,#1a2a3a 60%,#0d1620 100%);
+}
+/* Simulated aeronautics/aircraft scene */
+.hero-scene{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(255,120,0,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,80,160,0.2) 0%,transparent 50%),
+    linear-gradient(to bottom right, #0a0e1a, #1c2a3a 50%, #0d1a2a);
+}
+/* Abstract plane silhouette */
+.hero-plane{
+  position:absolute;right:5%;bottom:15%;
+  width:400px;height:180px;
+  opacity:0.25;
+}
+.hero-plane svg{width:100%;height:100%}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:580px;
+  padding:0 0 3.5rem 3.5rem;
+}
+.hero-eyebrow{
+  font-size:0.7rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--nasa-red);
+  font-weight:700;margin-bottom:0.6rem;
+  background:var(--nasa-red);color:#fff;
+  display:inline-block;padding:0.2rem 0.6rem;
+}
+.hero-h1{
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:800;color:#fff;
+  line-height:1.0;
+  margin-bottom:1rem;
+  letter-spacing:-0.01em;
+}
+.hero-p{
+  font-size:0.95rem;color:rgba(255,255,255,0.8);
+  line-height:1.65;max-width:420px;
+  margin-bottom:1.5rem;font-weight:300;
+}
+.hero-link{
+  color:var(--nasa-red);font-weight:600;
+  font-size:0.9rem;
+  display:inline-flex;align-items:center;gap:0.35rem;
+  border-bottom:1px solid var(--nasa-red);
+  padding-bottom:1px;
+}
+.hero-link::after{content:'›';font-size:1.1rem}
+
+/* ─── MISSION TABS STRIP ─── */
+.mission-strip{
+  background:#1b1b1b;
+  overflow-x:auto;
+}
+.mission-strip::-webkit-scrollbar{height:3px}
+.mission-strip::-webkit-scrollbar-thumb{background:var(--nasa-red)}
+.mission-tabs{
+  display:flex;align-items:stretch;
+  max-width:1280px;margin:0 auto;
+  min-width:700px;
+}
+.mission-tab{
+  flex:1;padding:0.9rem 1.25rem;
+  border-right:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.8rem;font-weight:500;
+  letter-spacing:0.02em;
+  transition:background 0.2s;
+  cursor:pointer;
+  position:relative;
+}
+.mission-tab:hover{background:rgba(255,255,255,0.06)}
+.mission-tab.active{border-top:3px solid var(--nasa-red)}
+.mission-tab-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--nasa-red);margin-bottom:0.15rem;display:block}
+.mission-tab-name{display:block;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-controls{display:flex;align-items:center;gap:4px;padding:0 1rem}
+.tab-controls button{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.12);
+  color:#fff;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;
+}
+.tab-controls button:hover{background:rgba(255,255,255,0.25)}
+
+/* ─── SECTION HEADERS ─── */
+.section-header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:1.25rem;
+}
+.section-header h2{
+  font-size:1.5rem;font-weight:700;letter-spacing:-0.01em;
+}
+.section-header .view-all{
+  font-size:0.8rem;color:var(--nasa-red);font-weight:600;
+  display:flex;align-items:center;gap:0.25rem;
+}
+.section-header .view-all::after{content:'›'}
+.section-meta{font-size:0.78rem;color:var(--mid);margin-bottom:1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+
+/* ─── FEATURED NEWS ─── */
+.featured-news{padding:3rem 0}
+
+/* Main news card */
+.news-card{
+  position:relative;overflow:hidden;
+  background:var(--light-gray);
+  display:block;
+}
+.news-card-img{
+  width:100%;aspect-ratio:16/9;
+  object-fit:cover;
+  background:linear-gradient(135deg,#1a2a4a,#0d1a2a);
+  position:relative;overflow:hidden;
+}
+.news-card-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+.news-card-body{padding:1rem}
+.news-tag{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--nasa-red);
+  margin-bottom:0.35rem;display:block;
+}
+.news-card-body h3{
+  font-size:1rem;font-weight:700;line-height:1.3;
+  margin-bottom:0.4rem;color:var(--ink);
+}
+.news-card-body p{font-size:0.82rem;color:var(--mid);line-height:1.5}
+.news-meta{font-size:0.72rem;color:var(--mid);margin-top:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.news-meta span{font-weight:600}
+
+/* Big feature news */
+.big-news{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem}
+.big-news-img{
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg,#0d1520,#1a2d4a 40%,#0a1020);
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.big-news-img-content{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,#0a0f1a,transparent 60%),
+            linear-gradient(180deg,#050b14 0%,#0d1520 50%,#1a2d3a 100%);
+}
+/* ISS illustration using CSS */
+.iss-art{
+  position:absolute;right:10%;top:20%;
+  width:160px;
+}
+.iss-art svg{width:100%;opacity:0.5}
+
+.small-news-list{display:flex;flex-direction:column;gap:1rem}
+.small-news{
+  display:grid;grid-template-columns:90px 1fr;gap:0.75rem;
+  align-items:start;
+}
+.small-news-img{
+  aspect-ratio:4/3;background:#d5d5d5;
+  overflow:hidden;flex-shrink:0;
+}
+.small-news h4{font-size:0.85rem;font-weight:600;line-height:1.3;margin-bottom:0.25rem}
+.small-news .news-meta{margin-top:0.2rem}
+
+/* Below-fold small cards */
+.micro-news-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1rem;margin-top:1.5rem;
+}
+.micro-news{display:flex;gap:0.75rem;align-items:start}
+.micro-news-img{
+  width:60px;height:60px;flex-shrink:0;
+  background:#d5d5d5;overflow:hidden;
+}
+.micro-news h4{font-size:0.8rem;font-weight:600;line-height:1.25;margin-bottom:0.2rem}
+.micro-news .news-meta{font-size:0.68rem}
+
+/* ─── FEATURE STORY ─── */
+.feature-story{
+  position:relative;background:#1b1b1b;color:#fff;
+  min-height:420px;display:flex;align-items:center;
+  overflow:hidden;
+}
+.feature-story-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.2) 100%),
+    linear-gradient(135deg,#101828,#1a2d40 50%,#0d1820);
+}
+/* Pilot portrait abstract */
+.pilot-art{
+  position:absolute;right:0;top:0;bottom:0;
+  width:50%;overflow:hidden;
+}
+.pilot-art-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a3050,#2a4a70 40%,#1a2a3a);
+}
+.pilot-figure{
+  position:absolute;bottom:0;right:5%;
+  width:300px;height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.pilot-figure svg{width:100%;height:auto}
+.feature-content{
+  position:relative;z-index:2;
+  padding:3rem 3rem;max-width:520px;
+}
+.feature-content .section-meta{color:rgba(255,255,255,0.55)}
+.feature-content h2{font-size:2.2rem;font-weight:800;line-height:1.1;margin-bottom:0.75rem}
+.feature-content p{font-size:0.92rem;color:rgba(255,255,255,0.75);line-height:1.65;margin-bottom:1.25rem}
+.feature-link{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  color:#fff;font-weight:600;font-size:0.88rem;
+  border-bottom:1px solid rgba(255,255,255,0.4);padding-bottom:2px;
+}
+.feature-link::after{content:'›';color:var(--nasa-red)}
+
+/* ─── CATEGORY GRID ─── */
+.category-section{padding:3rem 0}
+.category-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+  margin-top:1.5rem;
+}
+.cat-card{position:relative;overflow:hidden;display:block;cursor:pointer}
+.cat-card-img{
+  aspect-ratio:4/3;
+  background:linear-gradient(135deg,#0d1520,#1a2d40);
+  position:relative;overflow:hidden;
+}
+.cat-card-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 60%);
+}
+.cat-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0.75rem 1rem;color:#fff;
+  z-index:2;
+}
+.cat-label h3{font-size:0.95rem;font-weight:700}
+.cat-label .arrow{
+  display:inline-flex;align-items:center;gap:0.25rem;
+  font-size:0.75rem;color:var(--nasa-red);font-weight:600;margin-top:0.2rem;
+}
+
+/* fake images for categories */
+.bg-science{background:linear-gradient(135deg,#0a1a2a,#1a3050 50%,#0a1520)!important}
+.bg-iss{background:linear-gradient(135deg,#050e1a,#0d2040 40%,#0a1830)!important}
+.bg-comms{background:linear-gradient(135deg,#0d1a14,#1a3028 50%,#0a1a14)!important}
+.bg-rockets{background:linear-gradient(135deg,#1a0a0a,#3a1010 50%,#200808)!important}
+
+/* ─── IMAGE OF THE DAY ─── */
+.image-of-day{padding:3rem 0}
+.iotd-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  align-items:start;
+}
+.iotd-text{}
+.iotd-text h2{font-size:1.5rem;font-weight:700;margin-bottom:0.5rem}
+.iotd-text .date{font-size:0.78rem;color:var(--mid);font-weight:600;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em}
+.iotd-text p{font-size:0.88rem;color:var(--mid);line-height:1.65;margin-bottom:1rem}
+.iotd-link{color:var(--nasa-red);font-size:0.85rem;font-weight:600;display:inline-flex;align-items:center;gap:0.25rem}
+.iotd-link::after{content:'›'}
+.iotd-img{
+  position:relative;
+  aspect-ratio:4/3;
+  background:linear-gradient(135deg,#0a0d14,#1a2030 40%,#0d1525);
+  overflow:hidden;
+}
+.iotd-img-overlay{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 60% 50%,rgba(200,150,50,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 30% 30%,rgba(50,100,200,0.15) 0%,transparent 50%);
+}
+.iotd-nasa-badge{
+  position:absolute;bottom:0;right:0;
+  background:rgba(0,0,0,0.7);
+  padding:0.4rem 0.75rem;
+  font-size:0.65rem;color:rgba(255,255,255,0.8);font-weight:600;letter-spacing:0.08em;
+}
+/* Nasdaq-style art hint */
+.iotd-people{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a1a2a,#2a2a3a 50%,#1a1a2a);
+}
+.iotd-people::before{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(to top,#111,transparent);
+}
+
+/* ─── MORE IMAGES ─── */
+.more-images{padding:1.5rem 0 3rem}
+.img-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.25rem}
+.gallery-item{cursor:pointer}
+.gallery-img{
+  aspect-ratio:16/9;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0d1520,#1a2d40);
+}
+.gallery-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 60%);
+}
+.gallery-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0.6rem 0.75rem;color:#fff;z-index:2;
+  font-size:0.8rem;font-weight:600;
+}
+
+/* ─── NEWSLETTER ─── */
+.newsletter-banner{
+  background:linear-gradient(to right,rgba(0,0,0,0.8) 0%,rgba(0,0,0,0.4) 100%),
+    url() center/cover no-repeat,
+    radial-gradient(ellipse 120% 80% at 60% 40%, #1a2a4a 0%,#050b18 60%);
+  padding:3.5rem 0;
+  position:relative;overflow:hidden;
+}
+.newsletter-bg-art{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 60% 50%, rgba(150,60,200,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(200,80,30,0.15) 0%,transparent 50%),
+    linear-gradient(135deg,#050b18,#0d1830 50%,#050b18);
+}
+/* galaxy swirl art */
+.galaxy-swirl{
+  position:absolute;right:-5%;top:-20%;
+  width:70%;height:140%;opacity:0.45;
+}
+.galaxy-swirl svg{width:100%;height:100%}
+.newsletter-content{
+  position:relative;z-index:2;
+  max-width:520px;
+  color:#fff;
+}
+.newsletter-content .section-meta{color:rgba(255,255,255,0.5)}
+.newsletter-content h2{font-size:2rem;font-weight:800;line-height:1.1;margin-bottom:0.75rem}
+.newsletter-content p{font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:1.5rem}
+.signup-btn{
+  background:var(--nasa-blue);color:#fff;
+  font-size:0.88rem;font-weight:700;
+  padding:0.75rem 1.75rem;
+  letter-spacing:0.04em;
+  display:inline-block;
+  transition:background 0.2s;
+}
+.signup-btn:hover{background:#0a348a}
+
+/* ─── PROMO ARTICLES ─── */
+.promo-section{padding:3.5rem 0;border-top:1px solid var(--border)}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.promo-tag{
+  background:var(--nasa-blue);color:#fff;
+  font-size:0.65rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.2rem 0.5rem;
+  display:inline-block;margin-bottom:0.75rem;
+}
+.promo-grid h2{font-size:1.7rem;font-weight:800;margin-bottom:0.75rem;line-height:1.1}
+.promo-grid p{font-size:0.88rem;color:var(--mid);line-height:1.65;margin-bottom:1rem}
+.learn-more{
+  color:var(--nasa-red);font-weight:600;font-size:0.85rem;
+  display:inline-flex;align-items:center;gap:0.25rem;
+}
+.learn-more::after{content:'›';font-size:1rem}
+.promo-img{
+  aspect-ratio:3/2;
+  background:linear-gradient(135deg,#e8e8e8,#ccc);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+/* X-59 plane art */
+.x59-art{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,#e0e8f0,#c8d8e8 60%,#b0c8d8);
+}
+.x59-art::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:200px;height:40px;
+  background:linear-gradient(90deg,#6a8aa0,#8aacbc 50%,#6a8aa0);
+  clip-path:polygon(0 50%,10% 0%,90% 0%,100% 50%,90% 100%,10% 100%);
+}
+
+/* ─── TOPICS GRID ─── */
+.topics-section{padding:2rem 0 3rem}
+.topics-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:160px;
+  gap:4px;
+  margin-top:1.25rem;
+}
+.topic-card{
+  position:relative;overflow:hidden;cursor:pointer;display:block;
+}
+.topic-card-bg{
+  position:absolute;inset:0;
+  transition:transform 0.4s ease;
+}
+.topic-card:hover .topic-card-bg{transform:scale(1.05)}
+.topic-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.1) 60%,transparent 100%);
+}
+.topic-card-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0.75rem;z-index:2;color:#fff;
+}
+.topic-card-label h3{font-size:0.9rem;font-weight:700;margin-bottom:0.1rem}
+.topic-card-label .arrow{color:var(--nasa-red);font-size:0.75rem;font-weight:600}
+
+/* topic backgrounds */
+.tp-missions{background:linear-gradient(135deg,#0a1530,#1a2d50)}
+.tp-humans{background:linear-gradient(135deg,#1a1a0a,#2a2a10 50%,#1a1a0a)}
+.tp-earth{background:linear-gradient(135deg,#0a1a0a,#0d2a14)}
+.tp-solar{background:linear-gradient(135deg,#1a0a00,#2a1500)}
+.tp-universe{background:linear-gradient(135deg,#050510,#100d20)}
+.tp-science{background:linear-gradient(135deg,#0a0a1a,#141428)}
+.tp-aero{background:linear-gradient(135deg,#0d1a20,#152830)}
+.tp-tech{background:linear-gradient(135deg,#0a0d0a,#141e14)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#1b1b1b;color:#fff;
+  padding:3rem 0 1.5rem;
+  border-top:4px solid var(--nasa-blue);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:240px repeat(5,1fr);
+  gap:2rem;
+  margin-bottom:2.5rem;
+}
+.footer-brand .nasa-logo-mark{
+  width:60px;height:60px;
+  background:var(--nasa-blue);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;font-weight:900;font-size:1rem;
+  letter-spacing:0.08em;color:#fff;
+  position:relative;overflow:hidden;
+}
+.footer-brand p{font-size:0.78rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:0.5rem}
+.footer-brand .mission-stmt{font-size:0.72rem;color:rgba(255,255,255,0.4);font-style:italic;margin-top:1rem}
+.footer-col h4{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:1rem;
+}
+.footer-col ul li{margin-bottom:0.5rem}
+.footer-col ul a{font-size:0.82rem;color:rgba(255,255,255,0.7);transition:color 0.2s}
+.footer-col ul a:hover{color:#fff}
+.footer-social{display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap}
+.social-btn{
+  width:32px;height:32px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:700;color:#fff;
+  transition:background 0.2s;
+}
+.social-btn:hover{background:rgba(255,255,255,0.2)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:0.75rem;
+}
+.footer-bottom p{font-size:0.72rem;color:rgba(255,255,255,0.4)}
+.footer-bottom-links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-bottom-links a{font-size:0.72rem;color:rgba(255,255,255,0.5);transition:color 0.2s}
+.footer-bottom-links a:hover{color:#fff}
+
+/* ─── DIVIDERS ─── */
+.section-divider{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+  .category-grid{grid-template-columns:1fr 1fr}
+  .topics-grid{grid-template-columns:repeat(2,1fr)}
+  .micro-news-row{grid-template-columns:1fr 1fr}
+  .big-news{grid-template-columns:1fr}
+  .iotd-inner{grid-template-columns:1fr}
+  .promo-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-plus{display:none}
+  .hamburger{display:flex}
+  .hero{height:auto;padding-bottom:2rem}
+  .hero-content{padding:2rem 1.5rem}
+  .feature-story{min-height:auto}
+  .pilot-art{display:none}
+  .feature-content{padding:2rem 1.5rem;max-width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .micro-news-row{grid-template-columns:1fr 1fr}
+  .container{padding:0 1rem}
+  .category-grid{grid-template-columns:1fr 1fr}
+  .img-gallery{grid-template-columns:1fr 1fr}
+  .topics-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .category-grid,.img-gallery,.topics-grid{grid-template-columns:1fr}
+  .micro-news-row{grid-template-columns:1fr}
+  .hero-h1{font-size:2.2rem}
+}
+
+/* ─── NASA LOGO SVG ─── */
+/* Custom NASA meatball */
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <div class="left">
+    <a href="#">Explore</a>
+    <span style="color:#444">|</span>
+    <a href="#">Search</a>
+  </div>
+  <div class="flex items-center gap-2">
+    <a href="#" style="color:#adadad;font-size:0.73rem">News & Events ▾</a>
+    <a href="#" style="color:#adadad;font-size:0.73rem">Multimedia ▾</a>
+    <a href="#" style="color:#adadad;font-size:0.73rem">NASA+ ▾</a>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nasa-logo" aria-label="NASA Home">
+      <!-- NASA Meatball SVG -->
+      <svg viewBox="0 0 52 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="26" cy="20" rx="25" ry="19" fill="#0b3d91"/>
+        <ellipse cx="26" cy="20" rx="25" ry="8.5" fill="none" stroke="#fc3d21" stroke-width="2.5" transform="rotate(-20 26 20)"/>
+        <text x="26" y="23" text-anchor="middle" fill="white" font-family="Arial Black,sans-serif" font-weight="900" font-size="10.5" letter-spacing="1.5">NASA</text>
+        <circle cx="38" cy="8" r="2.5" fill="white"/>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">News & Events <svg viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg></a></li>
+      <li><a href="#">Multimedia <svg viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg></a></li>
+      <li><a href="#">Missions <svg viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg></a></li>
+      <li><a href="#">Humans in Space <svg viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg></a></li>
+      <li><a href="#">Our Solar System <svg viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </div>
+      <a href="#" class="nav-plus">NASA+</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-scene"></div>
+  <!-- Abstract aircraft art -->
+  <div class="hero-plane">
+    <svg viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- X-59 silhouette abstraction -->
+      <path d="M20 90 L80 60 L340 80 L380 90 L340 100 L80 120 Z" fill="rgba(150,180,220,0.3)" stroke="rgba(150,180,220,0.15)" stroke-width="1"/>
+      <path d="M80 60 L200 20 L300 70 L80 70 Z" fill="rgba(120,160,200,0.2)"/>
+      <path d="M80 120 L200 160 L300 110 L80 110 Z" fill="rgba(120,160,200,0.2)"/>
+      <!-- Engine glow -->
+      <ellipse cx="30" cy="90" rx="12" ry="6" fill="rgba(255,120,30,0.4)"/>
+      <ellipse cx="30" cy="90" rx="20" ry="10" fill="rgba(255,80,10,0.1)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">A Revolutionary Mission</div>
+    <h1 class="hero-h1">Faster and<br>Higher</h1>
+    <p class="hero-p">NASA's X-59 experimental aircraft continues to fly higher and faster, and aerospace pioneers are bringing new innovations from California's Mojave Desert. During these missions, aerospace engineers and pilots will need to overcome high-speed forces that affect the aircraft's stability and control.</p>
+    <a href="#" class="hero-link">The One-Of-A-Kind X-59</a>
+  </div>
+</div>
+
+<!-- MISSION TABS STRIP -->
+<div class="mission-strip">
+  <div class="mission-tabs">
+    <div class="mission-tab active">
+      <div>
+        <span class="mission-tab-label">Air Traffic Management</span>
+        <span class="mission-tab-name">Travis Ground Wing ✈</span>
+      </div>
+    </div>
+    <div class="mission-tab">
+      <div>
+        <span class="mission-tab-label">First Response Drones ✦</span>
+        <span class="mission-tab-name">Advanced Drone Systems</span>
+      </div>
+    </div>
+    <div class="mission-tab">
+      <div>
+        <span class="mission-tab-label">Advanced Aerospace Work ✦</span>
+        <span class="mission-tab-name">Computational Fluid Dynamics ❋</span>
+      </div>
+    </div>
+    <div class="tab-controls">
+      <button aria-label="Previous">‹</button>
+      <button aria-label="Next">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED NEWS -->
+<section class="featured-news">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured News</h2>
+      <a href="#" class="view-all">Recently Published</a>
+    </div>
+
+    <!-- Big 2-col news -->
+    <div class="big-news" style="margin-bottom:1.5rem">
+      <!-- Main large story -->
+      <a href="#" class="news-card" style="background:#0d1520;color:#fff">
+        <div class="big-news-img">
+          <div class="big-news-img-content"></div>
+          <!-- ISS art -->
+          <svg style="position:absolute;right:5%;top:10%;width:45%;opacity:0.35" viewBox="0 0 300 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- ISS solar panels -->
+            <rect x="0" y="50" width="80" height="20" fill="rgba(100,150,220,0.6)" rx="2"/>
+            <rect x="220" y="50" width="80" height="20" fill="rgba(100,150,220,0.6)" rx="2"/>
+            <rect x="80" y="40" width="140" height="40" fill="rgba(180,200,240,0.4)" rx="3"/>
+            <rect x="0" y="20" width="80" height="16" fill="rgba(80,120,200,0.4)" rx="1"/>
+            <rect x="220" y="20" width="80" height="16" fill="rgba(80,120,200,0.4)" rx="1"/>
+            <rect x="0" y="84" width="80" height="16" fill="rgba(80,120,200,0.4)" rx="1"/>
+            <rect x="220" y="84" width="80" height="16" fill="rgba(80,120,200,0.4)" rx="1"/>
+            <!-- center module -->
+            <rect x="110" y="45" width="80" height="30" fill="rgba(200,210,240,0.5)" rx="3"/>
+          </svg>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 100%)">
+            <span class="news-tag">4 MIN READ</span>
+            <h3 style="font-size:1.2rem;font-weight:700;color:#fff;line-height:1.3">NASA Partners Update International Space Station High Flight Plan</h3>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right side smaller stories -->
+      <div class="small-news-list">
+        <a href="#" class="small-news" style="border-bottom:1px solid var(--border);padding-bottom:1rem">
+          <div class="small-news-img" style="background:linear-gradient(135deg,#1a0a0a,#2a1515)">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0a,#3a2010 50%,#1a1005);display:flex;align-items:center;justify-content:center">
+              <!-- Mars abstract -->
+              <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="rgba(180,80,30,0.5)"/></svg>
+            </div>
+          </div>
+          <div>
+            <span class="news-tag">4 MIN READ</span>
+            <h4>NASA STORM Mission to Tell Tale of Saturn's Ring Current</h4>
+            <div class="news-meta"><span>4 MIN READ</span></div>
+          </div>
+        </a>
+        <a href="#" class="small-news" style="border-bottom:1px solid var(--border);padding-bottom:1rem">
+          <div class="small-news-img" style="background:linear-gradient(135deg,#050b14,#0d1a28)">
+            <svg width="90" height="68" viewBox="0 0 90 68" style="display:block">
+              <rect width="90" height="68" fill="#0d1a28"/>
+              <circle cx="45" cy="34" r="18" fill="none" stroke="rgba(100,150,220,0.4)" stroke-width="1.5"/>
+              <circle cx="45" cy="34" r="8" fill="rgba(80,120,200,0.3)"/>
+            </svg>
+          </div>
+          <div>
+            <span class="news-tag">5 MIN READ</span>
+            <h4>NASA Aircraft Studies Tiny Particles with Big Atmospheric Impacts</h4>
+            <div class="news-meta"><span>5 MIN READ</span></div>
+          </div>
+        </a>
+        <a href="#" class="small-news">
+          <div class="small-news-img" style="background:linear-gradient(135deg,#050510,#100820)">
+            <svg width="90" height="68" viewBox="0 0 90 68" style="display:block">
+              <rect width="90" height="68" fill="#100820"/>
+              <circle cx="50" cy="28" r="14" fill="rgba(200,160,50,0.2)" stroke="rgba(200,160,80,0.3)" stroke-width="1"/>
+              <path d="M40 50 Q50 30 60 50" stroke="rgba(200,160,80,0.3)" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <span class="news-tag">3 MIN READ</span>
+            <h4>Hubble Spots a Starry Spray</h4>
+            <div class="news-meta"><span>3 MIN READ</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Small 4-col micro news -->
+    <div class="micro-news-row">
+      <a href="#" class="micro-news">
+        <div class="micro-news-img" style="background:linear-gradient(135deg,#0a1520,#1a2d40)">
+          <svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0d1a28"/><circle cx="30" cy="30" r="15" fill="rgba(100,150,220,0.3)"/></svg>
+        </div>
+        <div>
+          <h4>Goddard Space Center Continues Innovation Plans to Elevate Goals</h4>
+          <div class="news-meta">2 MIN READ</div>
+        </div>
+      </a>
+      <a href="#" class="micro-news">
+        <div class="micro-news-img" style="background:linear-gradient(135deg,#1a0a05,#2a1510)">
+          <svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a1505"/><ellipse cx="30" cy="30" rx="20" ry="15" fill="rgba(200,150,30,0.3)"/></svg>
+        </div>
+        <div>
+          <h4>Astronauts Welcome Mexico to Multinational Space Community in Mexico City</h4>
+          <div class="news-meta">3 MIN READ</div>
+        </div>
+      </a>
+      <a href="#" class="micro-news">
+        <div class="micro-news-img" style="background:linear-gradient(135deg,#050510,#0a0820)">
+          <svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0a0820"/><polygon points="30,10 50,50 10,50" fill="rgba(150,100,220,0.25)"/></svg>
+        </div>
+        <div>
+          <h4>Giant Molecular Cloud Discovered Around our Galaxy's Galactic Nucleus</h4>
+          <div class="news-meta">4 MIN READ</div>
+        </div>
+      </a>
+      <a href="#" class="micro-news">
+        <div class="micro-news-img" style="background:linear-gradient(135deg,#0a0e18,#141e2a)">
+          <svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0a0e18"/><circle cx="30" cy="30" r="12" fill="rgba(80,130,200,0.3)"/><circle cx="30" cy="30" r="6" fill="rgba(100,160,240,0.2)"/></svg>
+        </div>
+        <div>
+          <h4>What's Up: May 2026 Skywatching Tips from NASA</h4>
+          <div class="news-meta">2 MIN READ</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- FEATURE STORY — VIEWS FROM A PILOT -->
+<section class="feature-story">
+  <div class="feature-story-bg"></div>
+  <!-- Pilot portrait art -->
+  <div class="pilot-art">
+    <div class="pilot-art-bg"></div>
+    <div class="pilot-figure">
+      <!-- Abstract pilot figure with flight suit -->
+      <svg viewBox="0 0 300 450" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:300px;opacity:0.75">
+        <!-- Background glow -->
+        <ellipse cx="150" cy="250" rx="120" ry="180" fill="rgba(30,60,100,0.4)"/>
+        <!-- Body / flight suit -->
+        <rect x="85" y="160" width="130" height="200" rx="15" fill="rgba(70,90,120,0.7)"/>
+        <!-- Head -->
+        <circle cx="150" cy="120" r="55" fill="rgba(160,120,80,0.6)"/>
+        <!-- Helmet reflection -->
+        <circle cx="150" cy="120" r="58" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+        <!-- NASA patch on suit -->
+        <circle cx="112" cy="190" r="18" fill="rgba(11,61,145,0.8)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <text x="112" y="194" text-anchor="middle" fill="white" font-family="Arial" font-weight="900" font-size="6" letter-spacing="0.5">NASA</text>
+        <!-- American flag patch -->
+        <rect x="178" y="175" width="25" height="16" rx="1" fill="rgba(180,20,20,0.7)"/>
+        <rect x="178" y="175" width="25" height="5" rx="0" fill="rgba(255,255,255,0.8)"/>
+        <rect x="178" y="181" width="25" height="5" rx="0" fill="rgba(180,20,20,0.7)"/>
+        <!-- Arms suggestion -->
+        <rect x="50" y="170" width="40" height="120" rx="12" fill="rgba(60,80,110,0.6)"/>
+        <rect x="210" y="170" width="40" height="120" rx="12" fill="rgba(60,80,110,0.6)"/>
+        <!-- Smile / face features -->
+        <circle cx="135" cy="115" r="6" fill="rgba(100,70,40,0.8)"/>
+        <circle cx="165" cy="115" r="6" fill="rgba(100,70,40,0.8)"/>
+        <path d="M135 135 Q150 148 165 135" stroke="rgba(80,50,30,0.7)" stroke-width="2" fill="none"/>
+        <!-- Collar/zipper detail -->
+        <path d="M120 155 L150 175 L180 155" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="feature-content">
+      <div class="section-meta">Podcast</div>
+      <h2>Views From a Pilot</h2>
+      <p>NASA pilots play a critical role in research and recovery operations. In the latest episode of the "Small Steps, Giant Leaps" podcast, "Shannon Gregory, chief of flight operations at Kennedy Space Center, explains how her team supports missions from the air — capturing real-time imagery and staying ready for the unexpected."</p>
+      <a href="#" class="feature-link">Listen ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY GRID -->
+<section class="category-section">
+  <div class="container">
+    <div class="category-grid">
+      <a href="#" class="cat-card">
+        <div class="cat-card-img bg-science">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 300 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="112" r="60" fill="none" stroke="rgba(100,150,220,0.5)" stroke-width="1.5"/>
+            <ellipse cx="150" cy="112" rx="100" ry="30" fill="none" stroke="rgba(100,150,220,0.3)" stroke-width="1" transform="rotate(-20 150 112)"/>
+            <circle cx="150" cy="112" r="20" fill="rgba(100,150,220,0.2)"/>
+          </svg>
+        </div>
+        <div class="cat-label">
+          <h3>Science Missions</h3>
+          <div class="arrow">Discover ›</div>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-card-img bg-iss">
+          <svg style="position:absolute;right:5%;top:15%;width:60%;opacity:0.4" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="30" width="60" height="20" fill="rgba(100,150,220,0.6)" rx="1"/>
+            <rect x="140" y="30" width="60" height="20" fill="rgba(100,150,220,0.6)" rx="1"/>
+            <rect x="60" y="25" width="80" height="30" fill="rgba(160,190,240,0.4)" rx="2"/>
+            <rect x="0" y="10" width="60" height="14" fill="rgba(80,120,200,0.35)" rx="1"/>
+            <rect x="140" y="10" width="60" height="14" fill="rgba(80,120,200,0.35)" rx="1"/>
+          </svg>
+        </div>
+        <div class="cat-label">
+          <h3>International Space Station</h3>
+          <div class="arrow">Explore ›</div>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-card-img bg-comms">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35" viewBox="0 0 300 225" fill="none"><circle cx="150" cy="112" r="40" fill="rgba(50,180,80,0.3)"/><circle cx="150" cy="112" r="70" fill="none" stroke="rgba(50,180,80,0.2)" stroke-width="1"/><circle cx="150" cy="112" r="100" fill="none" stroke="rgba(50,180,80,0.1)" stroke-width="1"/></svg>
+        </div>
+        <div class="cat-label">
+          <h3>Communicating with Missions</h3>
+          <div class="arrow">Learn ›</div>
+        </div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-card-img bg-rockets">
+          <svg style="position:absolute;right:20%;top:5%;width:25%;opacity:0.4" viewBox="0 0 60 180" fill="none"><path d="M30 10 L50 60 L50 150 L10 150 L10 60 Z" fill="rgba(200,120,80,0.5)"/><polygon points="30,0 50,40 10,40" fill="rgba(220,140,100,0.4)"/><ellipse cx="30" cy="155" rx="25" ry="20" fill="rgba(200,100,50,0.3)"/></svg>
+        </div>
+        <div class="cat-label">
+          <h3>Spaceships and Rockets</h3>
+          <div class="arrow">Discover ›</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- IMAGE OF THE DAY -->
+<section class="image-of-day">
+  <div class="container">
+    <div class="iotd-inner">
+      <div class="iotd-text">
+        <div class="section-meta">Image Of The Day</div>
+        <h2>NASA Artemis II Crew Rings Nasdaq Opening Bell</h2>
+        <div class="date">May 3, 2026</div>
+        <p>Nasdaq Chair and Chief Executive Officer Adena T. Friedman (right) and NASA Astronaut Crew ring the closing bell of the Nasdaq exchange in honor of NASA's Artemis III mission. The crew, comprised of four astronauts, ring the bell to celebrate the upcoming lunar mission.</p>
+        <a href="#" class="iotd-link">Browse Image Archive</a>
+      </div>
+      <div class="iotd-img">
+        <div class="iotd-people"></div>
+        <div class="iotd-img-overlay"></div>
+        <!-- People/event art -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.5" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stage lights -->
+          <circle cx="100" cy="20" r="30" fill="rgba(255,200,50,0.15)"/>
+          <circle cx="200" cy="20" r="30" fill="rgba(255,200,50,0.1)"/>
+          <circle cx="300" cy="20" r="30" fill="rgba(255,200,50,0.15)"/>
+          <!-- Figures -->
+          <ellipse cx="130" cy="200" rx="18" ry="60" fill="rgba(100,120,160,0.5)"/>
+          <circle cx="130" cy="130" r="22" fill="rgba(160,120,80,0.5)"/>
+          <ellipse cx="200" cy="190" rx="22" ry="70" fill="rgba(80,100,140,0.6)"/>
+          <circle cx="200" cy="115" r="26" fill="rgba(150,110,70,0.5)"/>
+          <ellipse cx="270" cy="200" rx="18" ry="60" fill="rgba(100,120,160,0.5)"/>
+          <circle cx="270" cy="130" r="22" fill="rgba(160,120,80,0.5)"/>
+          <!-- Nasdaq sign art -->
+          <rect x="140" y="230" width="120" height="40" rx="4" fill="rgba(0,150,255,0.4)"/>
+          <text x="200" y="255" text-anchor="middle" fill="white" font-family="Arial" font-weight="700" font-size="14" letter-spacing="2" opacity="0.8">Nasdaq</text>
+        </svg>
+        <div class="iotd-nasa-badge">View Image ›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE NASA IMAGES -->
+<section class="more-images">
+  <div class="container">
+    <div class="section-header">
+      <h2>More NASA Images</h2>
+    </div>
+    <div class="img-gallery">
+      <a href="#" class="gallery-item">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#1a1a0a,#2a2a14)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 320 180" fill="none">
+            <circle cx="160" cy="90" r="50" fill="rgba(200,150,50,0.3)"/>
+            <!-- Astronaut suits in orange -->
+            <ellipse cx="120" cy="110" rx="14" ry="40" fill="rgba(220,120,30,0.5)"/>
+            <circle cx="120" cy="68" r="18" fill="rgba(200,180,150,0.4)"/>
+            <ellipse cx="160" cy="115" rx="14" ry="35" fill="rgba(220,120,30,0.5)"/>
+            <circle cx="160" cy="75" r="18" fill="rgba(200,180,150,0.4)"/>
+            <ellipse cx="200" cy="112" rx="14" ry="38" fill="rgba(220,120,30,0.5)"/>
+            <circle cx="200" cy="70" r="18" fill="rgba(200,180,150,0.4)"/>
+          </svg>
+          <div class="gallery-label">Artemis II Splashdown and Recovery Gallery</div>
+        </div>
+      </a>
+      <a href="#" class="gallery-item">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#050510,#0d0a20)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.45" viewBox="0 0 320 180" fill="none">
+            <circle cx="160" cy="90" r="55" fill="rgba(180,160,100,0.3)" stroke="rgba(200,180,120,0.2)" stroke-width="1"/>
+            <!-- Lunar surface -->
+            <path d="M80 130 Q160 100 240 130 L240 180 L80 180 Z" fill="rgba(180,160,100,0.25)"/>
+            <!-- Earth in background -->
+            <circle cx="240" cy="40" r="25" fill="rgba(50,100,200,0.3)"/>
+          </svg>
+          <div class="gallery-label">Artemis II Lunar Flyby Gallery</div>
+        </div>
+      </a>
+      <a href="#" class="gallery-item">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#0d0808,#201010)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 320 180" fill="none">
+            <!-- Launch trail -->
+            <path d="M160 180 L150 100 L160 20 L170 100 Z" fill="rgba(255,120,30,0.3)"/>
+            <!-- Rocket -->
+            <rect x="148" y="20" width="24" height="60" rx="4" fill="rgba(200,210,230,0.5)"/>
+            <polygon points="160,5 148,20 172,20" fill="rgba(180,190,220,0.5)"/>
+            <!-- Exhaust -->
+            <ellipse cx="160" cy="85" rx="12" ry="20" fill="rgba(255,150,50,0.3)"/>
+            <ellipse cx="160" cy="100" rx="20" ry="30" fill="rgba(255,80,10,0.15)"/>
+          </svg>
+          <div class="gallery-label">Artemis II Launch Gallery</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-banner">
+  <div class="newsletter-bg-art"></div>
+  <div class="galaxy-swirl">
+    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8030b0" stop-opacity="0.5"/>
+          <stop offset="40%" stop-color="#401060" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff6020" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="gblur"><feGaussianBlur stdDeviation="20"/></filter>
+      </defs>
+      <ellipse cx="300" cy="250" rx="250" ry="200" fill="url(#g1)" filter="url(#gblur)"/>
+      <ellipse cx="380" cy="200" rx="150" ry="120" fill="url(#g2)" filter="url(#gblur)"/>
+      <!-- Galaxy spiral arms -->
+      <path d="M300 250 Q350 150 450 180 Q500 200 480 280 Q460 340 380 320 Q300 300 280 240" stroke="rgba(200,150,255,0.2)" stroke-width="2" fill="none"/>
+      <path d="M300 250 Q250 350 150 320 Q100 300 120 220 Q140 160 220 180 Q300 200 320 260" stroke="rgba(200,150,255,0.15)" stroke-width="2" fill="none"/>
+      <!-- Stars -->
+      <g fill="white" opacity="0.7">
+        <circle cx="200" cy="100" r="1.5"/><circle cx="400" cy="80" r="1"/><circle cx="150" cy="200" r="0.8"/>
+        <circle cx="450" cy="300" r="1.2"/><circle cx="100" cy="350" r="0.9"/><circle cx="500" cy="150" r="1"/>
+        <circle cx="350" cy="400" r="0.7"/><circle cx="250" cy="420" r="1.1"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="newsletter-content">
+      <div class="section-meta">Freedom 250</div>
+      <h2>Explore the Universe from your Inbox</h2>
+      <p>Stay up to date on the latest news from NASA Earth to the Moon, the Solar System and beyond. Choose your topics and subscribe today!</p>
+      <a href="#" class="signup-btn">Sign Up ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO ARTICLES -->
+<section class="promo-section">
+  <div class="container">
+    <div class="promo-grid">
+      <div>
+        <div class="promo-tag">Freedom 250</div>
+        <h2>NASA Celebrates America's 250th Birthday</h2>
+        <p>Our spirit of adventure and innovation will raise our nation to new heights.</p>
+        <p>From the earliest days of exploration, to the first steps on the Moon and the missions shaping our future, NASA represents the spirit of discovery that defines our nation. As the United States approaches its sesquicentennial, Freedom 250 highlights how NASA's missions and innovations leadership has served and led America for generations. NASA continues to expand the frontier for the next generation.</p>
+        <a href="#" class="learn-more">Learn More</a>
+      </div>
+      <div>
+        <div class="promo-img">
+          <div class="x59-art"></div>
+          <!-- X-59 plane illustration -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="270" fill="linear-gradient(to bottom,#dce8f0,#c0d4e0)"/>
+            <!-- Sky gradient -->
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c0d4e8"/>
+                <stop offset="100%" stop-color="#e0ecf4"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="270" fill="url(#sky)"/>
+            <!-- Ground -->
+            <rect y="200" width="400" height="70" fill="#b0c0b0" opacity="0.3"/>
+            <!-- X-59 aircraft -->
+            <g transform="translate(80,100)">
+              <!-- Main fuselage - very elongated -->
+              <path d="M0 35 L20 15 L220 28 L240 35 L220 42 L20 55 Z" fill="#8aacbc" stroke="#6a8a9c" stroke-width="1"/>
+              <!-- Nose -->
+              <path d="M0 35 L-40 35" stroke="#7a9aac" stroke-width="3" stroke-linecap="round"/>
+              <!-- Wings -->
+              <path d="M80 20 L140 0 L180 28 L80 30 Z" fill="#7a9aac" opacity="0.8"/>
+              <path d="M80 50 L140 70 L180 42 L80 40 Z" fill="#7a9aac" opacity="0.8"/>
+              <!-- Tail -->
+              <path d="M200 15 L220 0 L230 28 Z" fill="#7a9aac" opacity="0.9"/>
+              <path d="M200 55 L220 70 L230 42 Z" fill="#7a9aac" opacity="0.9"/>
+              <!-- NASA marking -->
+              <text x="100" y="38" fill="rgba(255,255,255,0.9)" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1">NASA</text>
+              <!-- X-59 label -->
+              <text x="155" y="38" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="7">X-59</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <!-- Second promo -->
+    <div class="promo-grid" style="margin-top:3rem;border-top:1px solid var(--border);padding-top:3rem">
+      <div>
+        <h2>America's 250th Birthday</h2>
+        <p>Our spirit of adventure and innovation will raise our nation to new heights.</p>
+        <p>As the United States approaches its 250th anniversary, NASA's legacy of exploration — from the first Moon landing to the first steps of American astronauts on the Moon and the missions shaping our future, NASA represents the spirit of discovery that defines our nation. As the United States approaches its sesquicentennial, Freedom 250 highlights how NASA's missions and innovations leadership has served and led America for generations. NASA continues to expand the frontier for the next generation.</p>
+        <a href="#" class="learn-more">Learn More</a>
+      </div>
+      <div>
+        <div class="promo-img">
+          <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="270" fill="#c8d8e4"/>
+            <rect y="180" width="400" height="90" fill="#a0b8c8" opacity="0.5"/>
+            <g transform="translate(100,60) scale(0.85)">
+              <path d="M0 35 L20 15 L220 28 L240 35 L220 42 L20 55 Z" fill="#7a9aac"/>
+              <path d="M0 35 L-40 35" stroke="#6a8a9c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M80 20 L140 0 L180 28 L80 30 Z" fill="#6a8a9c" opacity="0.8"/>
+              <path d="M80 50 L140 70 L180 42 L80 40 Z" fill="#6a8a9c" opacity="0.8"/>
+              <text x="100" y="38" fill="rgba(255,255,255,0.9)" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1">NASA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS GRID -->
+<section class="topics-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>More Topics from NASA</h2>
+    </div>
+    <div class="topics-grid">
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-missions">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 200 160" fill="none"><circle cx="100" cy="80" r="40" fill="none" stroke="rgba(100,150,220,0.5)" stroke-width="1.5"/><ellipse cx="100" cy="80" rx="70" ry="20" fill="none" stroke="rgba(100,150,220,0.3)" stroke-width="1" transform="rotate(-15 100 80)"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Missions</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-humans">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35" viewBox="0 0 200 160" fill="none"><ellipse cx="100" cy="110" rx="30" ry="40" fill="rgba(200,150,80,0.4)"/><circle cx="100" cy="60" r="25" fill="rgba(180,130,70,0.4)"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Humans In Space</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-earth">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 200 160" fill="none"><circle cx="100" cy="80" r="55" fill="rgba(30,120,50,0.25)" stroke="rgba(50,180,80,0.2)" stroke-width="1"/><path d="M60 60 Q100 40 140 70 Q120 100 80 90 Z" fill="rgba(50,180,80,0.2)"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Earth</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-solar">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.45" viewBox="0 0 200 160" fill="none"><circle cx="100" cy="80" r="35" fill="rgba(255,150,30,0.4)"/><circle cx="100" cy="80" r="50" fill="none" stroke="rgba(255,120,20,0.2)" stroke-width="1"/><circle cx="100" cy="80" r="65" fill="none" stroke="rgba(255,100,10,0.1)" stroke-width="1"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Our Solar System</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-universe">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 200 160" fill="none"><ellipse cx="100" cy="80" rx="70" ry="40" fill="rgba(100,50,200,0.25)"/><g fill="white" opacity="0.6"><circle cx="60" cy="60" r="1"/><circle cx="140" cy="50" r="1.5"/><circle cx="90" cy="100" r="1"/><circle cx="150" cy="100" r="0.8"/></g></svg>
+        </div>
+        <div class="topic-card-label"><h3>Universe</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-science">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35" viewBox="0 0 200 160" fill="none"><polygon points="100,20 170,140 30,140" fill="rgba(80,100,200,0.25)" stroke="rgba(100,140,220,0.3)" stroke-width="1"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Science Missions</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-aero">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4" viewBox="0 0 200 160" fill="none"><path d="M20 80 L50 60 L160 75 L180 80 L160 85 L50 100 Z" fill="rgba(100,160,200,0.4)"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Aeronautics</h3><div class="arrow">Explore ›</div></div>
+      </a>
+      <a href="#" class="topic-card">
+        <div class="topic-card-bg tp-tech">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35" viewBox="0 0 200 160" fill="none"><rect x="60" y="40" width="80" height="80" rx="4" fill="rgba(80,160,80,0.2)" stroke="rgba(100,200,100,0.3)" stroke-width="1"/><line x1="100" y1="40" x2="100" y2="120" stroke="rgba(100,200,100,0.2)" stroke-width="1"/><line x1="60" y1="80" x2="140" y2="80" stroke="rgba(100,200,100,0.2)" stroke-width="1"/></svg>
+        </div>
+        <div class="topic-card-label"><h3>Technology</h3><div class="arrow">Explore ›</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="flex items-center gap-2" style="margin-bottom:1rem">
+          <svg width="52" height="40" viewBox="0 0 52 40" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="26" cy="20" rx="25" ry="19" fill="#0b3d91"/>
+            <ellipse cx="26" cy="20" rx="25" ry="8.5" fill="none" stroke="#fc3d21" stroke-width="2.5" transform="rotate(-20 26 20)"/>
+            <text x="26" y="23" text-anchor="middle" fill="white" font-family="Arial Black,sans-serif" font-weight="900" font-size="10.5" letter-spacing="1.5">NASA</text>
+            <circle cx="38" cy="8" r="2.5" fill="white"/>
+          </svg>
+          <span style="font-weight:800;font-size:1.1rem;letter-spacing:0.05em">NASA</span>
+        </div>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6">National Aeronautics and Space Administration</p>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:0.35rem">NASA.gov brings you the latest images, videos and news from America's space agency.</p>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:0.5rem">Get the latest updates on NASA missions, watch NASA TV live, and learn about our quest to reveal the unknown and benefit all humankind.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">▣</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Home</h4>
+        <ul>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Missions</a></li>
+          <li><a href="#">Galleries</a></li>
+          <li><a href="#">Topics</a></li>
+          <li><a href="#">For Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Missions</h4>
+        <ul>
+          <li><a href="#">The Solar System</a></li>
+          <li><a href="#">The Universe</a></li>
+          <li><a href="#">Earth</a></li>
+          <li><a href="#">Sun</a></li>
+          <li><a href="#">Moon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Content & Press</a></li>
+          <li><a href="#">Opportunities</a></li>
+          <li><a href="#">Learning Resources</a></li>
+          <li><a href="#">About NASA</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Accessibility</a></li>
+          <li><a href="#">FOIA Requests</a></li>
+          <li><a href="#">No FEAR Act</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Inspector General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow NASA</h4>
+        <ul>
+          <li><a href="#">NASA Newsletters</a></li>
+          <li><a href="#">NASA+ Streaming</a></li>
+          <li><a href="#">Podcasts</a></li>
+          <li><a href="#">RSS Feeds</a></li>
+          <li><a href="#">NASA App</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p>Site last updated: May 03, 2026</p>
+        <p style="margin-top:0.25rem">Expected Time:  11:30:00 PM EST &nbsp;|&nbsp; Mission: Air Traffic Management &nbsp;|&nbsp; Expected Outcome: Advanced Aerospace</p>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">About NASA</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">FOIA</a>
+        <a href="#">No FEAR Act</a>
+        <a href="#">Inspector General</a>
+        <a href="#">Contact NASA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+if(hamburger){
+  hamburger.addEventListener('click',()=>{
+    navLinks.style.display = navLinks.style.display==='flex'?'none':'flex';
+    navLinks.style.flexDirection='column';
+    navLinks.style.position='absolute';
+    navLinks.style.top='56px';
+    navLinks.style.left='0';
+    navLinks.style.right='0';
+    navLinks.style.background='rgba(0,0,0,0.97)';
+    navLinks.style.padding='1rem';
+    navLinks.style.gap='0';
+  });
+}
+
+// Mission tab active
+document.querySelectorAll('.mission-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.mission-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Scroll-based nav shadow
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('.main-nav');
+  nav.style.boxShadow = window.scrollY>10 ? '0 2px 20px rgba(0,0,0,0.5)' : 'none';
+});
+</script>
+</body>
+</html>
